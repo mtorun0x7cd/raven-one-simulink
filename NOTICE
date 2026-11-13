@@ -14,7 +14,7 @@ licence of every file; the licence texts are in LICENSES/.
 1. Licences by path
 
   src/cMD5.cs, src/cRSA.cs,     MIT. The source code printed in the appendix
-  src/Raven One.cs              of the thesis (Appendix I to III, pp. 53-62);
+  src/Raven One.cs              of the thesis (Appendices I to III, pp. 53-62);
                                 GPL-3.0-or-later at the tag epub-3598, as
                                 printed there (section 5). Copyright 2021
                                 Mert Torun.

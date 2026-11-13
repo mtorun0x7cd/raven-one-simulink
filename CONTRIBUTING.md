@@ -6,7 +6,7 @@ This repository holds finished work: the Bachelor's thesis "Password- / Keyless 
 
 Send a correction to the thesis, the code or the documentation by e-mail to [info@mtorun0x7cd.com](mailto:info@mtorun0x7cd.com), with the item, the location, the quoted text, the proposed correction and the evidence, and a note that you checked `ERRATA.md`. The README gives the details under Corrections. The repository takes no issues.
 
-The text of the thesis changes only by errata: the deposited file stays as it is, and a confirmed error is added to `ERRATA.md`.
+The text of the thesis changes only through errata: the deposited file stays as it is, and a confirmed error is added to `ERRATA.md`.
 
 ## Pull requests
 
