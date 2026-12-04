@@ -39,7 +39,7 @@ def in_scope(url):
     path = "/" + path
     if host in ("doi.org", "nbn-resolving.org"):
         return True
-    return host == "github.com" and (path == OWN or path.startswith(OWN + "/") or path.startswith(OWN + "#"))
+    return host == "github.com" and (path == OWN or path.startswith((OWN + "/", OWN + "#")))
 
 
 def urls_of(path):

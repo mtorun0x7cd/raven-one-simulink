@@ -79,7 +79,7 @@ def first_person(people):
 
 def bibtex_entry(readme):
     """(entry type, {field: value}) of the one ```bibtex block in README.md."""
-    blocks = re.findall(r"^```bibtex\n(.*?)^```", readme, re.S | re.M)
+    blocks = re.findall(r"^```bibtex\n(.*?)^```", readme, re.DOTALL | re.MULTILINE)
     if len(blocks) != 1:
         return None, "README.md has %d ```bibtex block(s), not one" % len(blocks)
     text = blocks[0].strip()
@@ -115,22 +115,20 @@ def load_errata():
 
 def errata_index_findings(text):
     """The differences between the index under '## Errata' and the entries below it."""
-    section = re.search(r"^## Errata\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+    section = re.search(r"^## Errata\n(.*?)(?=^## |\Z)", text, re.DOTALL | re.MULTILINE)
     if not section:
         return ["ERRATA.md has no section Errata"]
     body = section.group(1)
-    first = re.search(r"^### ", body, re.M)
+    first = re.search(r"^### ", body, re.MULTILINE)
     head = body[:first.start()] if first else body
     found, entries = [], []
-    for match in re.finditer(r"^### (\S+)\n(.*?)(?=^### |\Z)", body, re.S | re.M):
-        fields = dict(re.findall(r"^- \*\*(Location|Class|Status):\*\* (.*)$", match.group(2), re.M))
+    for match in re.finditer(r"^### (\S+)\n(.*?)(?=^### |\Z)", body, re.DOTALL | re.MULTILINE):
+        fields = dict(re.findall(r"^- \*\*(Location|Class|Status):\*\* (.*)$", match.group(2), re.MULTILINE))
         missing = [name for name in ("Location", "Class", "Status") if name not in fields]
         if missing:
             found.append("ERRATA.md %s has no %s field" % (match.group(1), " or ".join(missing)))
             continue
-        location = fields["Location"].split(",")[0].strip()
-        if location.endswith("."):
-            location = location[:-1]
+        location = fields["Location"].split(",")[0].strip().removesuffix(".")
         entries.append((match.group(1), location, fields["Class"].strip(), fields["Status"].strip()))
     if not entries and not found:
         return ["ERRATA.md has no entry under Errata, so its index was not compared"]
@@ -156,9 +154,8 @@ def errata_index_findings(text):
         for what, want, have in zip(("location", "class", "status"), (location, kind, status), got[0]):
             if want != have:
                 found.append("ERRATA.md index: the %s of %s is %r, the entry says %r" % (what, ident, have, want))
-    for ident in rows:
-        found.append("ERRATA.md index: a row for %s, which has no entry" % ident)
-    counted = re.search(r"^The (\d+) entries by class: (.+)\.$", head, re.M)
+    found.extend("ERRATA.md index: a row for %s, which has no entry" % ident for ident in rows)
+    counted = re.search(r"^The (\d+) entries by class: (.+)\.$", head, re.MULTILINE)
     if not counted:
         found.append("ERRATA.md index: no sentence 'The N entries by class: ...' before the table")
     else:
@@ -223,7 +220,7 @@ def main():
 
     changelog = ROOT / "CHANGELOG.md"
     if changelog.is_file():
-        heading = re.search(r"^## \[(?!Unreleased\])([^\]]+)\]", changelog.read_text(encoding="utf-8"), re.M)
+        heading = re.search(r"^## \[(?!Unreleased\])([^\]]+)\]", changelog.read_text(encoding="utf-8"), re.MULTILINE)
         same("version-changelog", cff.get("version"), heading.group(1) if heading else None)
     else:
         notes.append("CHANGELOG.md does not exist; its version was not compared")

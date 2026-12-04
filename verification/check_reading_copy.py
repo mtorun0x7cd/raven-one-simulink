@@ -72,7 +72,7 @@ def info(pdf):
 
 def xmp_description(pdf):
     meta = tool(["pdfinfo", "-meta", str(pdf)])
-    match = re.search(r"<dc:description>.*?<rdf:li[^>]*>(.*?)</rdf:li>", meta, re.S)
+    match = re.search(r"<dc:description>.*?<rdf:li[^>]*>(.*?)</rdf:li>", meta, re.DOTALL)
     return match.group(1).strip() if match else None
 
 
