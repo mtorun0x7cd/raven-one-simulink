@@ -30,7 +30,8 @@ What is compared:
                                           prove that the check fails
 
 Return values: 0 every file holds, 1 a difference, 2 a tool error (a missing
-PDF, a missing section mark, pdftotext not installed).
+PDF, a missing section mark, pdftotext not installed, a file that is not
+UTF-8, pdftotext or git not finished within TIMEOUT seconds).
 """
 
 import argparse
@@ -51,6 +52,8 @@ LISTINGS = [
 ]
 BODY_START = "using System;"
 SPDX_TAG = "SPDX-"
+# Seconds a pdftotext or git call may take before it counts as a tool error.
+TIMEOUT = 120
 
 
 class ToolError(Exception):
@@ -71,9 +74,11 @@ def printed_listings(pdf):
     try:
         text = subprocess.run(
             ["pdftotext", "-layout", "-f", str(FIRST_PAGE), "-l", str(LAST_PAGE), str(pdf), "-"],
-            check=True, capture_output=True, text=True, encoding="utf-8").stdout
+            check=True, capture_output=True, text=True, encoding="utf-8", timeout=TIMEOUT).stdout
     except FileNotFoundError:
         raise ToolError("pdftotext is not installed (poppler-utils)")
+    except subprocess.TimeoutExpired:
+        raise ToolError("pdftotext did not finish within %d s on %s" % (TIMEOUT, pdf))
     except subprocess.CalledProcessError as exc:
         raise ToolError("pdftotext failed on %s: %s" % (pdf, exc.stderr.strip()))
     lines = text.replace("\f", "\n").splitlines()
@@ -166,15 +171,21 @@ def read_sources(rev):
         if rev:
             try:
                 blob = subprocess.run(["git", "-C", str(ROOT), "show", "%s:src/%s" % (rev, name)],
-                                      check=True, capture_output=True).stdout
+                                      check=True, capture_output=True, timeout=TIMEOUT).stdout
+            except subprocess.TimeoutExpired:
+                raise ToolError("git show %s:src/%s did not finish within %d s" % (rev, name, TIMEOUT))
             except subprocess.CalledProcessError as exc:
-                raise ToolError("git show %s:src/%s failed: %s" % (rev, name, exc.stderr.decode().strip()))
-            sources[name] = blob.decode("utf-8")
+                raise ToolError("git show %s:src/%s failed: %s"
+                                % (rev, name, exc.stderr.decode(errors="replace").strip()))
+            try:
+                sources[name] = blob.decode("utf-8")
+            except UnicodeDecodeError as exc:
+                raise ToolError("src/%s at %s is not UTF-8: %s" % (name, rev, exc))
         else:
             path = ROOT / "src" / name
             try:
                 sources[name] = path.read_text(encoding="utf-8")
-            except OSError as exc:
+            except (OSError, UnicodeDecodeError) as exc:
                 raise ToolError("cannot read %s: %s" % (path, exc))
     return sources
 

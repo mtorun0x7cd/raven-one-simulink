@@ -27,6 +27,7 @@ This repository was recreated with a new history on 2026-10-01; the earlier rele
 ### Fixed
 
 - `README.md`: the labels of the two diagrams keep their ends on GitHub at every zoom. Each label breaks its own lines, and the diagram raises Mermaid's wrapping width to 400 px, so that Mermaid wraps none of them; in Safari, a label that Mermaid wrapped could be measured too narrow at some page zooms and lose its end. The wording is unchanged.
+- `verification/check_metadata.py` and `verification/check_appendix.py`: a file that is not UTF-8 ends in a tool error (exit 2) with one ERROR line, not in a Python traceback with exit 1, the code of a difference; `verification/check_appendix.py` and `verification/check_reading_copy.py` end in a tool error when pdftotext, pdfinfo, pdftoppm, qpdf or git does not finish within 120 seconds, where they waited without end.
 
 ## [1.1.0] - 2026-10-09
 

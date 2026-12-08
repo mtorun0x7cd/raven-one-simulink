@@ -24,7 +24,7 @@ Compared:
 
 A file that does not exist yet (README.md, CHANGELOG.md) and an ORCID iD that
 neither side names (as at the record tag) are reported as not compared; a
-missing ERRATA.md is a tool error. Needs PyYAML.
+missing ERRATA.md and a file that is not UTF-8 are tool errors. Needs PyYAML.
 
 Return values: 0 the files agree, 1 a difference, 2 a tool error.
 """
@@ -43,29 +43,41 @@ class ToolError(Exception):
     pass
 
 
+def read(name):
+    """The text of a file of the repository; a file that cannot be read or is not UTF-8 is a tool error."""
+    try:
+        return (ROOT / name).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        raise ToolError("cannot read %s: %s" % (name, exc))
+
+
+def read_optional(name):
+    """The text of a file that may not exist yet, or None."""
+    return read(name) if (ROOT / name).is_file() else None
+
+
 def load_cff():
     try:
         import yaml
     except ImportError:
         raise ToolError("PyYAML is not installed")
+    text = read("CITATION.cff")
     try:
-        return yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError) as exc:
+        return yaml.safe_load(text)
+    except yaml.YAMLError as exc:
         raise ToolError("cannot read CITATION.cff: %s" % exc)
 
 
 def load_codemeta():
+    text = read("codemeta.json")
     try:
-        return json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
+        return json.loads(text)
+    except ValueError as exc:
         raise ToolError("cannot read codemeta.json: %s" % exc)
 
 
 def project_version():
-    try:
-        text = (ROOT / "RavenOneSimuLink.csproj").read_text(encoding="utf-8")
-    except OSError as exc:
-        raise ToolError("cannot read RavenOneSimuLink.csproj: %s" % exc)
+    text = read("RavenOneSimuLink.csproj")
     match = re.search(r"<(Version|InformationalVersion)>([^<]+)</\1>", text)
     return match.group(2).strip() if match else None
 
@@ -104,13 +116,6 @@ def bibtex_entry(readme):
     if not fields:
         return None, "the BibTeX entry has no field"
     return match.group(1).lower(), fields
-
-
-def load_errata():
-    try:
-        return (ROOT / "ERRATA.md").read_text(encoding="utf-8")
-    except OSError as exc:
-        raise ToolError("cannot read ERRATA.md: %s" % exc)
 
 
 def errata_index_findings(text):
@@ -180,7 +185,9 @@ def main():
         cff = load_cff()
         meta = load_codemeta()
         csproj = project_version()
-        errata = load_errata()
+        errata = read("ERRATA.md")
+        changelog = read_optional("CHANGELOG.md")
+        readme = read_optional("README.md")
     except ToolError as exc:
         print("ERROR " + str(exc))
         return 2
@@ -218,16 +225,14 @@ def main():
             findings.append(key + "-quoted")
             print("FAIL %s-quoted: a plain YAML loader reads %r as %s; quote it" % (key, value, type(value).__name__))
 
-    changelog = ROOT / "CHANGELOG.md"
-    if changelog.is_file():
-        heading = re.search(r"^## \[(?!Unreleased\])([^\]]+)\]", changelog.read_text(encoding="utf-8"), re.MULTILINE)
+    if changelog is not None:
+        heading = re.search(r"^## \[(?!Unreleased\])([^\]]+)\]", changelog, re.MULTILINE)
         same("version-changelog", cff.get("version"), heading.group(1) if heading else None)
     else:
         notes.append("CHANGELOG.md does not exist; its version was not compared")
 
-    readme = ROOT / "README.md"
-    if readme.is_file():
-        kind, fields = bibtex_entry(readme.read_text(encoding="utf-8"))
+    if readme is not None:
+        kind, fields = bibtex_entry(readme)
         if kind is None:
             findings.append("bibtex")
             print("FAIL bibtex: " + fields)

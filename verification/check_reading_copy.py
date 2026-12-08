@@ -28,7 +28,8 @@ without this repository. This script compares the two files:
     check_reading_copy.py DEPOSIT READING-COPY    two other files
 
 Return values: 0 faithful, 1 a difference, 2 a tool error (a missing file,
-pdfinfo, pdftotext, pdftoppm or qpdf not installed).
+pdfinfo, pdftotext, pdftoppm or qpdf not installed or not finished within
+TIMEOUT seconds).
 """
 
 import json
@@ -45,6 +46,8 @@ SUBJECT = ("Reading copy of https://doi.org/10.57683/EPUB-3598; images downsampl
 SAME_FIELDS = ("Title", "Author", "Keywords")
 TOLERANCE = 1.0
 DPI = 20
+# Seconds one call of a tool may take before it counts as a tool error.
+TIMEOUT = 120
 
 
 class ToolError(Exception):
@@ -53,9 +56,11 @@ class ToolError(Exception):
 
 def tool(args, binary=False):
     try:
-        result = subprocess.run(args, check=True, capture_output=True)
+        result = subprocess.run(args, check=True, capture_output=True, timeout=TIMEOUT)
     except FileNotFoundError:
         raise ToolError("%s is not installed" % args[0])
+    except subprocess.TimeoutExpired:
+        raise ToolError("%s did not finish within %d s" % (" ".join(args[:2]), TIMEOUT))
     except subprocess.CalledProcessError as exc:
         raise ToolError("%s failed: %s" % (" ".join(args[:2]), exc.stderr.decode(errors="replace").strip()))
     return result.stdout if binary else result.stdout.decode("utf-8", errors="replace")
