@@ -28,4 +28,4 @@ jobs:
           persist-credentials: false
 
       - name: Lint the Markdown files with the rules of .markdownlint.jsonc
-        run: npx --yes markdownlint-cli2@0.23.0 "**/*.md"
+        run: npx --yes markdownlint-cli2@0.23.3 "**/*.md"
