@@ -51,7 +51,7 @@ jobs:
       - name: Install the validators
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check cffconvert==2.0.0 PyYAML==6.0.2 pyld==2.0.4
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check cffconvert==2.0.0 PyYAML==6.0.3 pyld==2.0.4
 
       - name: Validate CITATION.cff with cffconvert
         run: |
@@ -104,7 +104,7 @@ jobs:
       - name: Lint the licensing information
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check reuse==5.0.2
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check reuse==6.2.0
           "$RUNNER_TEMP/venv/bin/reuse" lint
 
   links:
