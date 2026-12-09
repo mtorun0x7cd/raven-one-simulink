@@ -26,9 +26,22 @@ A file that does not exist yet (README.md, CHANGELOG.md) and an ORCID iD that
 neither side names (as at the record tag) are reported as not compared; a
 missing ERRATA.md and a file that is not UTF-8 are tool errors. Needs PyYAML.
 
-Return values: 0 the files agree, 1 a difference, 2 a tool error.
+    check_metadata.py             compare the files
+    check_metadata.py --selftest  change one value at a time in memory and
+                                  prove that the comparison finds it
+
+The self-test first demands that the unchanged files agree, then changes, one
+at a time, the version in CITATION.cff, codemeta.json, the project file and
+CHANGELOG.md, the licence and the DOI in codemeta.json, the ORCID iD and the
+quoting of date-released in CITATION.cff, the BibTeX title, and the errata
+index (a row's location, a dropped row, the count). It writes no file.
+
+Return values: 0 the files agree (with --selftest: every change was found),
+1 a difference (a change went unnoticed), 2 a tool error (with --selftest also
+a value it cannot change, because the file no longer has its form).
 """
 
+import argparse
 import json
 import re
 import sys
@@ -56,28 +69,32 @@ def read_optional(name):
     return read(name) if (ROOT / name).is_file() else None
 
 
-def load_cff():
+def load_texts():
+    """The texts of the compared files by name; None for a file that does not exist yet."""
+    texts = {name: read(name) for name in ("CITATION.cff", "codemeta.json", "RavenOneSimuLink.csproj", "ERRATA.md")}
+    texts.update((name, read_optional(name)) for name in ("CHANGELOG.md", "README.md"))
+    return texts
+
+
+def load_cff(text):
     try:
         import yaml
     except ImportError:
         raise ToolError("PyYAML is not installed")
-    text = read("CITATION.cff")
     try:
         return yaml.safe_load(text)
     except yaml.YAMLError as exc:
         raise ToolError("cannot read CITATION.cff: %s" % exc)
 
 
-def load_codemeta():
-    text = read("codemeta.json")
+def load_codemeta(text):
     try:
         return json.loads(text)
     except ValueError as exc:
         raise ToolError("cannot read codemeta.json: %s" % exc)
 
 
-def project_version():
-    text = read("RavenOneSimuLink.csproj")
+def project_version(text):
     match = re.search(r"<(Version|InformationalVersion)>([^<]+)</\1>", text)
     return match.group(2).strip() if match else None
 
@@ -179,27 +196,24 @@ def errata_index_findings(text):
     return found
 
 
-def main():
+def compare(texts, emit):
+    """The names of the comparisons that fail; each result and note goes to emit."""
     findings, notes = [], []
-    try:
-        cff = load_cff()
-        meta = load_codemeta()
-        csproj = project_version()
-        errata = read("ERRATA.md")
-        changelog = read_optional("CHANGELOG.md")
-        readme = read_optional("README.md")
-    except ToolError as exc:
-        print("ERROR " + str(exc))
-        return 2
+    cff = load_cff(texts["CITATION.cff"])
+    meta = load_codemeta(texts["codemeta.json"])
+    csproj = project_version(texts["RavenOneSimuLink.csproj"])
+    errata = texts["ERRATA.md"]
+    changelog = texts["CHANGELOG.md"]
+    readme = texts["README.md"]
     cite = cff.get("preferred-citation") or {}
     publication = meta.get("referencePublication") or {}
 
     def same(name, a, b):
         if a == b:
-            print("PASS %s: %r" % (name, a))
+            emit("PASS %s: %r" % (name, a))
         else:
             findings.append(name)
-            print("FAIL %s: %r and %r" % (name, a, b))
+            emit("FAIL %s: %r and %r" % (name, a, b))
 
     same("name", cff.get("title"), meta.get("name"))
     same("version", cff.get("version"), meta.get("version"))
@@ -223,7 +237,7 @@ def main():
     for key, value in (("date-released", cff.get("date-released")), ("date-published", cite.get("date-published"))):
         if not isinstance(value, str):
             findings.append(key + "-quoted")
-            print("FAIL %s-quoted: a plain YAML loader reads %r as %s; quote it" % (key, value, type(value).__name__))
+            emit("FAIL %s-quoted: a plain YAML loader reads %r as %s; quote it" % (key, value, type(value).__name__))
 
     if changelog is not None:
         heading = re.search(r"^## \[(?!Unreleased\])([^\]]+)\]", changelog, re.MULTILINE)
@@ -235,7 +249,7 @@ def main():
         kind, fields = bibtex_entry(readme)
         if kind is None:
             findings.append("bibtex")
-            print("FAIL bibtex: " + fields)
+            emit("FAIL bibtex: " + fields)
         else:
             same("bibtex-type", kind, "mastersthesis")
             same("bibtex-thesis-type", fields.get("type"), "Bachelor's thesis")
@@ -245,7 +259,7 @@ def main():
             same("bibtex-year", fields.get("year"), str(cite.get("year")))
             if not fields.get("school"):
                 findings.append("bibtex-school")
-                print("FAIL bibtex-school: the entry names no school")
+                emit("FAIL bibtex-school: the entry names no school")
     else:
         notes.append("README.md does not exist; its BibTeX entry was not compared")
 
@@ -253,15 +267,83 @@ def main():
     if index:
         findings.append("errata-index")
         for line in index:
-            print("FAIL errata-index: " + line)
+            emit("FAIL errata-index: " + line)
     else:
-        print("PASS errata-index: one row per entry, location, class and status as in the entries, classes counted")
+        emit("PASS errata-index: one row per entry, location, class and status as in the entries, classes counted")
 
     for note in notes:
-        print("NOTE " + note)
+        emit("NOTE " + note)
+    return findings
+
+
+# Each change: what it is, the file, a pattern matched once, its replacement,
+# and the comparison that must then fail.
+MUTATIONS = (
+    ("a changed version in CITATION.cff", "CITATION.cff",
+     r"^version: .*$", "version: 0.0.0-selftest", "version"),
+    ("a changed version in codemeta.json", "codemeta.json",
+     r'^  "version": "[^"]*"', '  "version": "0.0.0-selftest"', "version"),
+    ("a changed version in the project file", "RavenOneSimuLink.csproj",
+     r"<(Version|InformationalVersion)>[^<]*</\1>", r"<\1>0.0.0-selftest</\1>", "version-project"),
+    ("a changed version heading in CHANGELOG.md", "CHANGELOG.md",
+     r"^## \[(?!Unreleased\])[^\]]+\]", "## [0.0.0-selftest]", "version-changelog"),
+    ("a changed licence in codemeta.json", "codemeta.json",
+     r'^  "license": "[^"]*"', '  "license": "%sLicenseRef-selftest"' % SPDX_URL, "licence"),
+    ("a changed DOI in codemeta.json", "codemeta.json",
+     r'("@id": "%s[^"]*)"' % re.escape(DOI_URL), r'\1-selftest"', "doi"),
+    ("a changed ORCID iD in the authors of CITATION.cff", "CITATION.cff",
+     r'^(    orcid: "[^"]*)"', r'\1-selftest"', "orcid"),
+    ("an unquoted date-released in CITATION.cff", "CITATION.cff",
+     r'^date-released: "([^"]*)"', r"date-released: \1", "date-released-quoted"),
+    ("a changed title in the BibTeX entry", "README.md",
+     r"^(\s*title\s*=\s*\{)", r"\1Not ", "bibtex-title"),
+    ("an index row whose location differs from its entry", "ERRATA.md",
+     r"^(\| \[E-001\]\(#e-001\) \| [^|]*?)( \|)", r"\1, changed\2", "errata-index"),
+    ("an entry without an index row", "ERRATA.md",
+     r"^\| \[E-001\]\(#e-001\) \|.*\n", "", "errata-index"),
+    ("a count that does not add up", "ERRATA.md",
+     r"^The (\d+) entries", lambda m: "The %d entries" % (int(m.group(1)) + 1), "errata-index"),
+)
+
+
+def selftest(emit):
+    """Prove the unchanged files agree, then that each change of MUTATIONS is found; the exit status."""
+    texts = load_texts()
+    clean = compare(texts, lambda _line: None)
+    if clean:
+        emit("FAIL self-test: the unchanged files do not agree (%s), so no change can be judged" % ", ".join(clean))
+        return 1
+    bad = 0
+    for what, name, pattern, replacement, expected in MUTATIONS:
+        if texts[name] is None:
+            raise ToolError("the self-test cannot change %s, which does not exist" % name)
+        changed, count = re.subn(pattern, replacement, texts[name], count=1, flags=re.MULTILINE)
+        if count != 1 or changed == texts[name]:
+            raise ToolError("the self-test cannot make %s: %s has no match for %r" % (what, name, pattern))
+        found = compare(dict(texts, **{name: changed}), lambda _line: None)
+        if expected in found:
+            emit("PASS self-test: %s fails %s" % (what, expected))
+        else:
+            emit("FAIL self-test: %s does not fail %s (failed: %s)" % (what, expected, ", ".join(found) or "none"))
+            bad += 1
+    emit("%s: %d of %d change(s) not found" % ("FAIL" if bad else "OK", bad, len(MUTATIONS)))
+    return 1 if bad else 0
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--selftest", action="store_true", help="prove that a changed value is found")
+    args = parser.parse_args(argv[1:])
+    try:
+        if args.selftest:
+            return selftest(print)
+        findings = compare(load_texts(), print)
+    except ToolError as exc:
+        print("ERROR " + str(exc))
+        return 2
     print("%s: %d difference(s)" % ("FAIL" if findings else "OK", len(findings)))
     return 1 if findings else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv))

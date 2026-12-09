@@ -13,6 +13,7 @@ This repository was recreated with a new history on 2026-10-01; the earlier rele
 - `ERRATA.md`: an index before the first entry, with the number of entries per class and one row per entry; `verification/check_metadata.py` holds it against the entries.
 - `Makefile`, with one target per local check and `make verify` for all of them.
 - `codemeta.json`: the addresses of the README, the changelog and the build instructions, and the software requirements.
+- `verification/check_metadata.py --selftest`: changes one value at a time in memory (a version in each of the four files, the licence, the DOI, the ORCID iD, the quoting of `date-released`, the BibTeX title and three changes of the errata index) and fails unless the comparison finds each; `make metadata` runs it.
 
 ### Changed
 

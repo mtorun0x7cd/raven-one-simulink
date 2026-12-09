@@ -385,7 +385,7 @@ python3 verification/check_appendix.py
 
 [`publication/README.md`](publication/README.md) adds the checks with the signed tag and with the release.
 
-`make verify` runs these checks one after another: the claim check against its expected output, the version of record against `SHA256SUMS`, the appendix check with its self-test, the check of the reading copy and the metadata check; the head of the [`Makefile`](Makefile) names each target. Besides the .NET SDK, the checks need Python 3, `pdftotext` from poppler-utils for the appendix check, poppler-utils and qpdf for the check of the reading copy, and PyYAML for the metadata check, of which CI installs version 6.0.2; for its validation of the metadata and of the licences, CI also installs cffconvert 2.0.0, pyld 2.0.4 and reuse 5.0.2.
+`make verify` runs these checks one after another: the claim check against its expected output, the version of record against `SHA256SUMS`, the appendix check with its self-test, the check of the reading copy and the metadata check with its self-test; the head of the [`Makefile`](Makefile) names each target. Besides the .NET SDK, the checks need Python 3, `pdftotext` from poppler-utils for the appendix check, poppler-utils and qpdf for the check of the reading copy, and PyYAML for the metadata check, of which CI installs version 6.0.2; for its validation of the metadata and of the licences, CI also installs cffconvert 2.0.0, pyld 2.0.4 and reuse 5.0.2.
 
 ## Limitations
 

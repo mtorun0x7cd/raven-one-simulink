@@ -15,7 +15,8 @@
 #                       (needs poppler-utils and qpdf)
 #   make metadata       check that CITATION.cff, codemeta.json, the project
 #                       file, CHANGELOG.md, the README's BibTeX entry and the
-#                       errata index agree (needs PyYAML)
+#                       errata index agree, and the check itself on one
+#                       changed value at a time (needs PyYAML)
 #   make verify         claims, record, appendix, reading-copy and metadata
 #
 # The link check is not among the targets: it needs the network, and CI runs
@@ -57,5 +58,6 @@ reading-copy:
 
 metadata:
 	$(PYTHON) verification/check_metadata.py
+	$(PYTHON) verification/check_metadata.py --selftest
 
 verify: claims record appendix reading-copy metadata
