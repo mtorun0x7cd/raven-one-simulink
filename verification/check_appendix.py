@@ -76,11 +76,11 @@ def printed_listings(pdf):
             ["pdftotext", "-layout", "-f", str(FIRST_PAGE), "-l", str(LAST_PAGE), str(pdf), "-"],
             check=True, capture_output=True, text=True, encoding="utf-8", timeout=TIMEOUT).stdout
     except FileNotFoundError:
-        raise ToolError("pdftotext is not installed (poppler-utils)")
+        raise ToolError("pdftotext is not installed (poppler-utils)") from None
     except subprocess.TimeoutExpired:
-        raise ToolError("pdftotext did not finish within %d s on %s" % (TIMEOUT, pdf))
+        raise ToolError("pdftotext did not finish within %d s on %s" % (TIMEOUT, pdf)) from None
     except subprocess.CalledProcessError as exc:
-        raise ToolError("pdftotext failed on %s: %s" % (pdf, exc.stderr.strip()))
+        raise ToolError("pdftotext failed on %s: %s" % (pdf, exc.stderr.strip())) from None
     lines = text.replace("\f", "\n").splitlines()
     marks = {}
     for index, line in enumerate(lines):
@@ -173,20 +173,20 @@ def read_sources(rev):
                 blob = subprocess.run(["git", "-C", str(ROOT), "show", "%s:src/%s" % (rev, name)],
                                       check=True, capture_output=True, timeout=TIMEOUT).stdout
             except subprocess.TimeoutExpired:
-                raise ToolError("git show %s:src/%s did not finish within %d s" % (rev, name, TIMEOUT))
+                raise ToolError("git show %s:src/%s did not finish within %d s" % (rev, name, TIMEOUT)) from None
             except subprocess.CalledProcessError as exc:
                 raise ToolError("git show %s:src/%s failed: %s"
-                                % (rev, name, exc.stderr.decode(errors="replace").strip()))
+                                % (rev, name, exc.stderr.decode(errors="replace").strip())) from None
             try:
                 sources[name] = blob.decode("utf-8")
             except UnicodeDecodeError as exc:
-                raise ToolError("src/%s at %s is not UTF-8: %s" % (name, rev, exc))
+                raise ToolError("src/%s at %s is not UTF-8: %s" % (name, rev, exc)) from None
         else:
             path = ROOT / "src" / name
             try:
                 sources[name] = path.read_text(encoding="utf-8")
             except (OSError, UnicodeDecodeError) as exc:
-                raise ToolError("cannot read %s: %s" % (path, exc))
+                raise ToolError("cannot read %s: %s" % (path, exc)) from None
     return sources
 
 

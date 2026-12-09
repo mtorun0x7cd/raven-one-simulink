@@ -61,7 +61,7 @@ def read(name):
     try:
         return (ROOT / name).read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as exc:
-        raise ToolError("cannot read %s: %s" % (name, exc))
+        raise ToolError("cannot read %s: %s" % (name, exc)) from None
 
 
 def read_optional(name):
@@ -80,18 +80,18 @@ def load_cff(text):
     try:
         import yaml
     except ImportError:
-        raise ToolError("PyYAML is not installed")
+        raise ToolError("PyYAML is not installed") from None
     try:
         return yaml.safe_load(text)
     except yaml.YAMLError as exc:
-        raise ToolError("cannot read CITATION.cff: %s" % exc)
+        raise ToolError("cannot read CITATION.cff: %s" % exc) from None
 
 
 def load_codemeta(text):
     try:
         return json.loads(text)
     except ValueError as exc:
-        raise ToolError("cannot read codemeta.json: %s" % exc)
+        raise ToolError("cannot read codemeta.json: %s" % exc) from None
 
 
 def project_version(text):

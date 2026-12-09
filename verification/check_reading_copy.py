@@ -58,11 +58,11 @@ def tool(args, binary=False):
     try:
         result = subprocess.run(args, check=True, capture_output=True, timeout=TIMEOUT)
     except FileNotFoundError:
-        raise ToolError("%s is not installed" % args[0])
+        raise ToolError("%s is not installed" % args[0]) from None
     except subprocess.TimeoutExpired:
-        raise ToolError("%s did not finish within %d s" % (" ".join(args[:2]), TIMEOUT))
+        raise ToolError("%s did not finish within %d s" % (" ".join(args[:2]), TIMEOUT)) from None
     except subprocess.CalledProcessError as exc:
-        raise ToolError("%s failed: %s" % (" ".join(args[:2]), exc.stderr.decode(errors="replace").strip()))
+        raise ToolError("%s failed: %s" % (" ".join(args[:2]), exc.stderr.decode(errors="replace").strip())) from None
     return result.stdout if binary else result.stdout.decode("utf-8", errors="replace")
 
 
