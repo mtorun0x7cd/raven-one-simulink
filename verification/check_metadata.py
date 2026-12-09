@@ -219,7 +219,7 @@ def compare(texts, emit):
     same("version", cff.get("version"), meta.get("version"))
     same("version-project", cff.get("version"), csproj)
     licence = meta.get("license", "")
-    same("licence", cff.get("license"), licence[len(SPDX_URL):] if licence.startswith(SPDX_URL) else licence)
+    same("licence", cff.get("license"), licence.removeprefix(SPDX_URL))
     same("doi", DOI_URL + str(cite.get("doi")), publication.get("@id"))
     same("thesis-title", cite.get("title"), publication.get("name"))
     same("date-published", cite.get("date-published"), publication.get("datePublished"))
