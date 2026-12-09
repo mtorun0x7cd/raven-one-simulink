@@ -10,7 +10,8 @@ sites answer scripts with 403, and a check that fails for that reason says
 nothing about the link.
 
 The URLs are taken from the Markdown files outside fenced code blocks, from
-CITATION.cff and from codemeta.json. The workflow runs this check on push and
+CITATION.cff and from codemeta.json; Markdown files under artifacts/, .git/
+and .tmp.nosync/ are not read. The workflow runs this check on push and
 by hand, never as a required check.
 
     check_links.py          request every URL in scope
@@ -27,6 +28,9 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Build output, git's own folder and the folder for local state and linked
+# worktrees, which can hold other copies of the Markdown files.
+SKIP = {"artifacts", ".git", ".tmp.nosync"}
 URL = re.compile(r"https?://[^\s<>()\"'`\]\[|]+")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 OWN = "/mtorun0x7cd/raven-one-simulink"
@@ -57,7 +61,7 @@ def urls_of(path):
 
 
 def collect():
-    files = sorted(p for p in ROOT.rglob("*.md") if "artifacts" not in p.parts and ".git" not in p.parts)
+    files = sorted(p for p in ROOT.rglob("*.md") if not SKIP.intersection(p.relative_to(ROOT).parts))
     files += [ROOT / "CITATION.cff", ROOT / "codemeta.json"]
     found = {}
     for path in files:
