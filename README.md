@@ -167,7 +167,7 @@ The conclusion opens: "In conclusion, we can say that offering modern authentica
 | [`docs/social/`](docs/social/) | Social card and the script that renders it | not in the thesis | CC BY 4.0; the script MIT |
 | [`ERRATA.md`](ERRATA.md), [`CHANGELOG.md`](CHANGELOG.md), [`NOTICE`](NOTICE), [`CITATION.cff`](CITATION.cff), [`codemeta.json`](codemeta.json) | Errata, changes, licences and credits, citation metadata | not in the thesis | CC BY 4.0 |
 | [`SECURITY.md`](SECURITY.md), [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to report a matter privately, and how corrections are made | not in the thesis | CC BY 4.0 |
-| [`Makefile`](Makefile), [`.github/`](.github/) | The local entry points of the build and the checks; the workflows and the funding file | not in the thesis | MIT |
+| [`Makefile`](Makefile), [`.github/`](.github/) | The local entry points of the build and the checks; the workflows, the Dependabot configuration for the pinned actions and the funding file | not in the thesis | MIT |
 | `LICENSE`, `LICENSES/`, `REUSE.toml` | The MIT text, the texts of the licences that files use, and the licence of every path without a header | not in the thesis | none of their own: REUSE 3.3 exempts them from its check |
 | `.editorconfig`, `.gitattributes`, `.gitignore`, `.markdownlint.jsonc`, `.githooks/`, `.gitleaks.toml` | Editor, git, lint and build configuration, and the opt-in secret scan for clones with its configuration | not in the thesis | MIT |
 
