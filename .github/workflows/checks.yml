@@ -51,7 +51,7 @@ jobs:
       - name: Install the validators
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check cffconvert==2.0.0 PyYAML==6.0.4 pyld==3.3.0
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check cffconvert==2.0.0 PyYAML==6.0.5 pyld==3.3.0
 
       - name: Validate CITATION.cff with cffconvert
         run: |
