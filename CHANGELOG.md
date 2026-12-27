@@ -25,6 +25,7 @@ This repository was recreated with a new history on 2026-10-01; the earlier rele
 - `slides/colloquium-handout-2021-07-05.de.pdf`: its document information gives title, author, subject and language, and opens with the title; pages and text are unchanged, and `NOTICE` declares the edit.
 - `ERRATA.md`: the wording of the introduction, of the entries E-006, E-008 and E-014 and of the part on the catalogue record is corrected; no erratum, quotation, location, class or status changes.
 - `SECURITY.md`: receipt of a report is confirmed as soon as it has been read; the file said that a reply is not guaranteed.
+- `README.md`, `CONTRIBUTING.md` and `ERRATA.md` name the Contact page of the author's website in place of the e-mail address; `SECURITY.md` keeps the address for a private report.
 
 ### Fixed
 

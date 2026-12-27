@@ -410,7 +410,7 @@ Of the program, as the appendix prints it:
 
 [`ERRATA.md`](ERRATA.md) lists the known errors of the thesis, the properties of its catalogue record and deposited file, and the web addresses of the thesis that no longer work or have moved. The deposited file does not change: a confirmed error is added to `ERRATA.md`.
 
-The GitHub repository is archived and read-only: it takes no issues and no pull requests. Please send a correction by e-mail to [info@mtorun0x7cd.com](mailto:info@mtorun0x7cd.com), with:
+The GitHub repository is archived and read-only: it takes no issues and no pull requests. The [Contact](https://mtorun0x7cd.com/contact) page of my website says how to reach me. Please send a correction by e-mail, with:
 
 - the item: the thesis, the code, this README or the metadata;
 - the location: the page of the thesis, or the file and line;
@@ -463,4 +463,4 @@ The three appendix files were printed in 2021 under the GNU General Public Licen
 
 ## Contact
 
-Mert Torun, [info@mtorun0x7cd.com](mailto:info@mtorun0x7cd.com)
+The [Contact](https://mtorun0x7cd.com/contact) page of my website says how to reach me.

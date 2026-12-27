@@ -4,7 +4,7 @@ This file lists the known errors of the Bachelor's thesis "Password- / Keyless a
 
 The section "Errata" lists errors in the author's text. The section "Properties of the record and the deposited file" lists what is wrong or missing in the catalogue record and in the file as a container. The section "Updates" lists web addresses printed in the work that no longer work or have moved. Every quotation is taken verbatim from the deposited file. A quotation may begin or end within a sentence; where it leaves out words inside it, or cuts off a web address or a reference entry, the omission is marked "…". Subscripts appear on the base line, as the file's text layer gives them (KD for K with subscript D). The file prints no page numbers. Its table of contents and its lists count pages exactly as the PDF does, so the two numbers each location below gives are always equal: the page by the table of contents and the PDF page.
 
-To report an error, write to info@mtorun0x7cd.com and give the page and the passage.
+To report an error, write to me and give the page and the passage. The [Contact](https://mtorun0x7cd.com/contact) page of my website says how to reach me.
 
 ## Errata
 
