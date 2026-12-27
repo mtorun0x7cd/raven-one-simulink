@@ -14,13 +14,19 @@ CITATION.cff and from codemeta.json; Markdown files under artifacts/, .git/
 and .tmp.nosync/ are not read. The workflow runs this check on push and
 by hand, never as a required check.
 
-    check_links.py          request every URL in scope
-    check_links.py --list   name the URLs in scope and request nothing
+    check_links.py              request every URL in scope
+    check_links.py --list       name the URLs in scope and request nothing
+    check_links.py --selftest   show offline which answers turn the check red
 
-Return values: 0 every link answers, 1 a link fails, 2 no URL in scope was
-found (a check over nothing is not a pass).
+Return values: 0 no link is gone; 1 a host answers 404 or 410, so its link is
+gone; 2 no URL in scope was found, or no host answered (a check over nothing is
+not a pass). A host that refuses the request or does not answer says nothing
+about the link: the link is skipped, and the count of these stands in a warning.
 """
 
+import contextlib
+import http.client
+import io
 import re
 import sys
 import urllib.error
@@ -82,12 +88,49 @@ def request(url):
             if method == "HEAD" and exc.code in (403, 405, 501):
                 continue
             return exc.code, url
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        except (OSError, http.client.HTTPException) as exc:
             return str(exc), url
     return "no answer", url
 
 
+# What a host answers when the page is gone. Any other refusal, a 403, a 429 or a
+# 5xx, and a host that does not answer say nothing about the link.
+GONE = (404, 410)
+
+
+def verdict(status):
+    """PASS when the link answers, FAIL when its page is gone, else SKIP."""
+    if isinstance(status, int) and 200 <= status < 400:
+        return "PASS"
+    return "FAIL" if status in GONE else "SKIP"
+
+
+def selftest():
+    """Show offline, with the answers of the hosts replaced, which of them turn the check red."""
+    names = globals()
+    saved = names["collect"], names["request"]
+    failed = 0
+    try:
+        for answers, expected in (
+            ((200, 301), 0), ((200, 404), 1), ((200, 410), 1),
+            ((200, 403), 0), ((200, 503), 0), ((200, "timed out"), 0),
+            ((404, "timed out"), 1), ((403, "timed out"), 2), ((), 2),
+        ):
+            table = {f"https://doi.org/10.1000/{n}": answer for n, answer in enumerate(answers)}
+            names["collect"] = lambda table=table: dict.fromkeys(table, "README.md")
+            names["request"] = lambda url, table=table: (table[url], url)
+            with contextlib.redirect_stdout(io.StringIO()):
+                got = main(["check_links.py"])
+            failed += got != expected
+            print(f"{'PASS' if got == expected else 'FAIL'} answers {answers}: exit {got}, expected {expected}")
+    finally:
+        names["collect"], names["request"] = saved
+    return 1 if failed else 0
+
+
 def main(argv):
+    if argv[1:] == ["--selftest"]:
+        return selftest()
     found = collect()
     if not found:
         print("ERROR no URL in scope was found; nothing was checked")
@@ -96,15 +139,22 @@ def main(argv):
         for url, source in sorted(found.items()):
             print("%s  (%s)" % (url, source))
         return 0
-    failed = 0
+    counts = {"PASS": 0, "FAIL": 0, "SKIP": 0}
     for url, source in sorted(found.items()):
         status, final = request(url)
-        good = isinstance(status, int) and 200 <= status < 400
-        failed += not good
-        print("%s %s (%s): %s%s" % ("PASS" if good else "FAIL", url, source, status,
-                                    "" if final == url.split("#", 1)[0] else ", reached " + final))
-    print("%s: %d of %d link(s) failed" % ("FAIL" if failed else "OK", failed, len(found)))
-    return 1 if failed else 0
+        result = verdict(status)
+        counts[result] += 1
+        print("{} {} ({}): {}{}".format(result, url, source, status,
+                                        "" if final == url.split("#", 1)[0] else ", reached " + final))
+    if counts["SKIP"]:
+        # GitHub shows a line that begins with ::warning:: beside the run.
+        print(f"::warning::{counts['SKIP']} of {len(found)} link(s) skipped: "
+              "the host refused the request or did not answer")
+    if counts["SKIP"] == len(found):
+        print("ERROR no host answered; nothing was checked")
+        return 2
+    print(f"{'FAIL' if counts['FAIL'] else 'OK'}: {counts['FAIL']} of {len(found)} link(s) are gone")
+    return 1 if counts["FAIL"] else 0
 
 
 if __name__ == "__main__":

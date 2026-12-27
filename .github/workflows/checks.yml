@@ -121,4 +121,6 @@ jobs:
           persist-credentials: false
 
       - name: Request each link
-        run: python3 verification/check_links.py
+        run: |
+          python3 verification/check_links.py --selftest
+          python3 verification/check_links.py
