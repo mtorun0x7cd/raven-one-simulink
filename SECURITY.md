@@ -27,4 +27,4 @@ The README describes each of them under Limitations, and `verification/ClaimChec
 
 ## What to expect
 
-Reports are read. A reply or a fix is not guaranteed, because the repository is not maintained as software.
+I will confirm receipt as soon as I have read your report. This repository is not developed further, so I cannot promise a fix.
