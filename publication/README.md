@@ -20,12 +20,14 @@ The deposited file differs from the thesis as submitted in 2021 in that the sign
    sha256sum -c SHA256SUMS          # on macOS: shasum -a 256 -c SHA256SUMS
    ```
 
-2. Hash the file the catalogue record serves and compare the result with the first line of `SHA256SUMS`:
+2. Check a copy from outside this repository. The author's website serves the same file; on a Mac without `sha256sum`, end the second command with `shasum -a 256 -c -`:
 
    ```sh
-   curl -sSfL -o deposited.pdf https://epb.bibl.th-koeln.de/files/3598/Torun_Password_Keyless_Authentication.pdf
-   sha256sum deposited.pdf
+   curl -sSfL -o deposited.pdf https://mtorun0x7cd.com/mert-torun-thesis-password-keyless.pdf
+   echo "467ef888c8e499db7985edfd43b86148c564345b2479410f6e1a39ee2b4039ee  deposited.pdf" | sha256sum -c -
    ```
+
+   Download the library's own copy in a browser, from <https://epb.bibl.th-koeln.de/files/3598/Torun_Password_Keyless_Authentication.pdf>: at this address, the library's server answers `curl` with a bot check page instead of the file, and the checksum of that page does not match. Saved as `deposited.pdf`, the library's copy is checked with the second command above.
 
 3. The release `epub-3598` carries both files as assets. The public REST API reports a digest for each asset. Written in hexadecimal without any algorithm prefix, as the command below prints it, the digest of each PDF must equal its line in `SHA256SUMS`:
 
