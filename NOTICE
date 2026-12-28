@@ -61,9 +61,8 @@ licence of every file; the licence texts are in LICENSES/.
 
 The thesis is published under CC BY 4.0. That licence covers what the author
 created. It does not cover the material of third parties in the thesis: this
-repository does not license it, and all rights remain with the holders named
-below or in the list of figures of the thesis (pp. 65-67). The same applies to
-the reading copy under publication/.
+repository does not license it, and all rights in it remain with their
+holders. The same applies to the reading copy under publication/.
 
 Marks. Pages 1 to 71 of the thesis carry the mark of TH Köln and the mark of
 Jamestown US-Immobilien GmbH, the partner company named in the thesis, in
@@ -75,9 +74,9 @@ The colloquium handout. Besides the two marks, the table on its page 1 is
 excepted: the handout's source [2] names it as taken from i.redd.it
 (1 July 2021), "How long will it take to crack your password?".
 
-Figures. The list of figures of the thesis names the source of most figures
-taken from third parties, as below. Where it names none, the entry says so;
-ERRATA.md, entry E-025, records those gaps.
+Figures. The list of figures of the thesis (pp. 65-67) names the source of
+most figures taken from third parties, as below. Where it names none, the
+entry says so; ERRATA.md, entry E-025, records those gaps.
 
   Figure  Page   Rights
   F1      5      Third party. The FIDO Alliance logo is taken from

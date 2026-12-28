@@ -408,7 +408,7 @@ Of the program, as the appendix prints it:
 
 ## Corrections
 
-[`ERRATA.md`](ERRATA.md) lists the known errors of the thesis, the properties of its catalogue record and deposited file, and the web addresses of the thesis that no longer work or have moved. The deposited file does not change: a confirmed error is added to `ERRATA.md`.
+[`ERRATA.md`](ERRATA.md) lists errors of the thesis, the properties of its catalogue record and deposited file, and the web addresses of the thesis that no longer work or have moved. The deposited file does not change: a confirmed error is added to `ERRATA.md`.
 
 The GitHub repository is archived and read-only: it takes no issues and no pull requests. The [Contact](https://mtorun0x7cd.com/contact) page of my website says how to reach me. Please send a correction by e-mail, with:
 

@@ -24,6 +24,7 @@ This repository was recreated with a new history on 2026-10-01; the earlier rele
 - `.gitattributes`: the checks and the hook are left out of GitHub's language statistics.
 - `slides/colloquium-handout-2021-07-05.de.pdf`: its document information gives title, author, subject and language, and opens with the title; pages and text are unchanged, and `NOTICE` declares the edit.
 - `ERRATA.md`: the wording of the introduction, of the entries E-006, E-008 and E-014 and of the part on the catalogue record is corrected; no erratum, quotation, location, class or status changes.
+- `NOTICE`: section 2 says that all rights in the material of third parties remain with their holders. It spoke of the holders named there or in the list of figures, and for some figures the thesis names no source (E-025).
 - `SECURITY.md`: receipt of a report is confirmed as soon as it has been read; the file said that a reply is not guaranteed.
 - `README.md`, `CONTRIBUTING.md` and `ERRATA.md` name the Contact page of the author's website in place of the e-mail address; `SECURITY.md` keeps the address for a private report.
 
@@ -47,7 +48,7 @@ This repository was recreated with a new history on 2026-10-01; the earlier rele
 
 - `verification/`: a claim check that runs the printed MD5 and RSA code on any operating system, a check of the appendix files against the printed listing, a check of the reading copy against the deposited file, and checks of the metadata and the links.
 - Figures 32 to 36 of the thesis under `docs/figures/`, and the colloquium handout of 2021-07-05 under `slides/`.
-- `ERRATA.md`, the known errors of the deposited thesis.
+- `ERRATA.md`, errors of the deposited thesis.
 - `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, the social card and the workflows.
 - The author's ORCID iD in `CITATION.cff` and `codemeta.json`.
 
