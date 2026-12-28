@@ -13,11 +13,11 @@ The deposited file differs from the thesis as submitted in 2021 in that the sign
 
 ### Without an account
 
-1. In a clone of this repository, check both files against [`SHA256SUMS`](SHA256SUMS):
+1. In a clone of this repository, check both files against [`SHA256SUMS`](SHA256SUMS); on a Mac without `sha256sum`, the second command is `shasum -a 256 -c SHA256SUMS`:
 
    ```sh
    cd publication
-   sha256sum -c SHA256SUMS          # on macOS: shasum -a 256 -c SHA256SUMS
+   sha256sum -c SHA256SUMS
    ```
 
 2. Check a copy from outside this repository. The author's website serves the same file; on a Mac without `sha256sum`, end the second command with `shasum -a 256 -c -`:
@@ -38,11 +38,11 @@ The deposited file differs from the thesis as submitted in 2021 in that the sign
 
 ### With plain git
 
-The record tag `epub-3598` carries the author's SSH signature. The public key is published at <https://api.github.com/users/mtorun0x7cd/ssh_signing_keys>; its fingerprint is `SHA256:h0XIy0K+hRkQ921LjtoKu/jSPvvlP0r4BiAMuyEPIrI`.
+The record tag `epub-3598` carries the author's SSH signature. The public key is published at <https://api.github.com/users/mtorun0x7cd/ssh_signing_keys>; its fingerprint, which the second command shows, is `SHA256:h0XIy0K+hRkQ921LjtoKu/jSPvvlP0r4BiAMuyEPIrI`.
 
 ```sh
 key=$(curl -sSf https://api.github.com/users/mtorun0x7cd/ssh_signing_keys | jq -r '.[0].key')
-echo "$key" | ssh-keygen -lf -                    # shows the fingerprint above
+echo "$key" | ssh-keygen -lf -
 echo "info@mtorun0x7cd.com $key" > allowed_signers
 git -c gpg.ssh.allowedSignersFile=allowed_signers tag -v epub-3598
 ```
