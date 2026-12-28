@@ -11,15 +11,18 @@
  * Date: 2021-04 - 2021-06
  *
  * SPDX-FileCopyrightText: 2021 Mert Torun
- * SPDX-License-Identifier: MIT
+ * SPDX-License-Identifier: MIT AND CC-BY-SA-4.0
  *
  * Appendix II of the Bachelor's thesis "Password- / Keyless authentication",
  * https://doi.org/10.57683/EPUB-3598. The lines above the SPDX tags are as
  * printed there; the institute keeps the German name under which the thesis
  * was submitted. The code below this comment is unchanged. The thesis prints
- * it under the GNU General Public License, version 3 or later; its author, the
- * sole rights holder, has relicensed it under the MIT License. Copies received
- * under the GPL keep that licence. See NOTICE.
+ * it under the GNU General Public License, version 3 or later; its author has
+ * relicensed his own code in it under the MIT License. Copies received under
+ * the GPL keep that licence. gcd and the search for e in the constructor
+ * closely match published examples and are excepted; the GPL notice grants no
+ * rights in the examples. gcd stands under CC BY-SA 4.0. See NOTICE,
+ * section 6.
  */
 using System;
 using System.Collections.Generic;

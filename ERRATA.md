@@ -2,7 +2,7 @@
 
 This file lists errors of the Bachelor's thesis "Password- / Keyless authentication" by Mert Torun (TH Köln, submitted and examined in 2021), published in 2026 on ePublications, a publication server of TH Köln, as document 3598 (DOI 10.57683/EPUB-3598, URN urn:nbn:de:hbz:832-epub4-35985). The deposited file in this repository is byte-identical with the file the library serves (SHA-256 467ef888c8e499db7985edfd43b86148c564345b2479410f6e1a39ee2b4039ee). It stays unchanged; corrections are recorded here only.
 
-The section "Errata" lists errors in the author's text. The section "Properties of the record and the deposited file" lists what is wrong or missing in the catalogue record and in the file as a container. The section "Updates" lists web addresses printed in the work that no longer work or have moved. Every quotation is taken verbatim from the deposited file. A quotation may begin or end within a sentence; where it leaves out words inside it, or cuts off a web address or a reference entry, the omission is marked "…". Subscripts appear on the base line, as the file's text layer gives them (KD for K with subscript D). The file prints no page numbers. Its table of contents and its lists count pages exactly as the PDF does, so the two numbers each location below gives are always equal: the page by the table of contents and the PDF page.
+The section "Errata" lists errors in the text of the thesis. The section "Properties of the record and the deposited file" lists what is wrong or missing in the catalogue record and in the file as a container. The section "Updates" lists web addresses printed in the work that no longer work or have moved. [`NOTICE`](NOTICE), section 6, names passages of the appendix that closely match published examples. Every quotation is taken verbatim from the deposited file. A quotation may begin or end within a sentence; where it leaves out words inside it, or cuts off a web address or a reference entry, the omission is marked "…". Subscripts appear on the base line, as the file's text layer gives them (KD for K with subscript D). The file prints no page numbers. Its table of contents and its lists count pages exactly as the PDF does, so the two numbers each location below gives are always equal: the page by the table of contents and the PDF page.
 
 To report an error, write to me and give the page and the passage. The [Contact](https://mtorun0x7cd.com/contact) page of my website says how to reach me.
 
@@ -447,7 +447,7 @@ The 36 entries by class: 21 "factual, not affecting results"; 7 "typographical";
 
 ## Properties of the record and the deposited file
 
-These are not errors in the author's text. The items on the catalogue record describe it as retrieved on 2026-10-09, after the library had worked on a request of 2026-09-27 and answered it on 2026-10-09; each item says whether a correction was requested and what the library answered. The deposited file is unchanged.
+These are not errors in the text of the thesis. The items on the catalogue record describe it as retrieved on 2026-10-09, after the library had worked on a request of 2026-09-27 and answered it on 2026-10-09; each item says whether a correction was requested and what the library answered. The deposited file is unchanged.
 
 ### The deposited file
 

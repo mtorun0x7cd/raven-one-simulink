@@ -4,8 +4,10 @@ This folder holds the Bachelor's thesis "Password- / Keyless authentication" by 
 
 | File | Work | Record | Bytes | SHA-256 | Licence | Relation to the sources |
 | --- | --- | --- | --- | --- | --- | --- |
-| `Torun_Password_Keyless_Authentication.pdf` | Bachelor's thesis | ePublications TH Köln, document 3598, <https://doi.org/10.57683/EPUB-3598> | 7,035,230 | `467ef888c8e499db7985edfd43b86148c564345b2479410f6e1a39ee2b4039ee` | CC BY 4.0; material of third parties excepted, see [`NOTICE`](../NOTICE) | The version of record: byte-identical with the file the catalogue record serves |
+| `Torun_Password_Keyless_Authentication.pdf` | Bachelor's thesis | ePublications TH Köln, document 3598, <https://doi.org/10.57683/EPUB-3598> | 7,035,230 | `467ef888c8e499db7985edfd43b86148c564345b2479410f6e1a39ee2b4039ee` | CC BY 4.0; material of third parties and the passages of [`NOTICE`](../NOTICE), section 6, excepted | The version of record: byte-identical with the file the catalogue record serves |
 | `Torun_Password_Keyless_Authentication_reading-copy.pdf` | Bachelor's thesis | not part of the record | 3,376,312 | `49f56da990b4a9d993c392e2c27df5439623df9d0e66edb76f7f4865c7461100` | as the version of record | Made from the version of record with downsampled images; not the version of record; do not cite it |
+
+Sections 2 and 6 of [`NOTICE`](../NOTICE) do not claim to be a complete list of third-party material in the thesis.
 
 The deposited file differs from the thesis as submitted in 2021 in that the signature images on pages 70 and 71 and the author's matriculation number were removed; the restriction notice on page 2 and the blocking notice on page 71 remain, and the restriction they state ended on 2024-06-30.
 

@@ -17,9 +17,9 @@
  * https://doi.org/10.57683/EPUB-3598. The lines above the SPDX tags are as
  * printed there; the institute keeps the German name under which the thesis
  * was submitted. The code below this comment is unchanged. The thesis prints
- * it under the GNU General Public License, version 3 or later; its author, the
- * sole rights holder, has relicensed it under the MIT License. Copies received
- * under the GPL keep that licence. See NOTICE.
+ * it under the GNU General Public License, version 3 or later; its author has
+ * relicensed his own code in it under the MIT License. Copies received under
+ * the GPL keep that licence. See NOTICE.
  */
 using System;
 using System.Collections.Generic;
