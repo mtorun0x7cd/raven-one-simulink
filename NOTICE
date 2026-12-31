@@ -7,9 +7,10 @@ https://doi.org/10.57683/EPUB-3598.
 
 This file states the licence of each part of the repository, the material of
 third parties in the thesis, the edits declared for the files taken over, the
-licence history, and the published examples that passages of the source code
-closely match. REUSE.toml and the SPDX tags in the files give the licence of
-every file, subject to the exceptions of sections 2 and 6; the licence texts
+licence history, the published examples that passages of the source code
+closely match, and the sources that passages of the text closely follow.
+REUSE.toml and the SPDX tags in the files give the licence of every file,
+subject to the exceptions of sections 2, 6 and 7; the texts of these licences
 are in LICENSES/.
 
 
@@ -34,8 +35,8 @@ are in LICENSES/.
   docs/social/render.sh
 
   publication/*.pdf             CC BY 4.0, the licence of the catalogue
-                                record, with the exceptions of sections 2
-                                and 6. Copyright 2021 Mert Torun.
+                                record, with the exceptions of sections 2,
+                                6 and 7. Copyright 2021 Mert Torun.
 
   docs/figures/                 CC BY 4.0. Figures 32 to 36 of the thesis,
                                 the author's own (section 2). Copyright 2021
@@ -59,8 +60,8 @@ are in LICENSES/.
   docs/social/social-card.svg,
   docs/social/social-card.png
 
-Sections 2 and 6 do not claim to be a complete list of third-party material in
-the thesis.
+Sections 2, 6 and 7 do not claim to be a complete list of third-party material
+in the thesis.
 
 
 2. Material of third parties in the thesis
@@ -210,3 +211,72 @@ these passages, and the GPL notice printed in the thesis grants no rights in
 the examples. Any rights in the examples remain with their holders; for their
 terms, see the sources named above. gcd is given here under CC BY-SA 4.0, the
 licence of the answer named above.
+
+
+7. Passages of the text that closely follow other sources
+
+These passages of the text of the thesis closely follow the sources named
+here, in part word for word, in part reworded, shortened or translated. An
+entry with a number in brackets has the source in the references of the thesis.
+
+Wikipedia. The number is that of the revision current on 2021-06-20; its
+address is https://en.wikipedia.org/w/index.php?oldid= and the number, with de
+in place of en for the German edition. Authors: the contributors in the
+history of each article. Licence of the text at that time: CC BY-SA 3.0,
+https://creativecommons.org/licenses/by-sa/3.0/
+
+  Page    Article                                       Revision
+  12      Password                                      1029286186
+  14      One-time pad [18]                             1028842458
+  15-16   Biometrics                                    1026351189
+  17      Cryptography [17]                             1025681908
+  18      Cryptographic hash function                   1029142053
+  22      Symmetric-key algorithm                       1025516726
+  23-24   Advanced Encryption Standard [23], cited      1028235936
+          on p. 24
+  25      Public-key cryptography                       1025616886
+  33      Key distribution                              969188436
+  33      Diffie-Hellman key exchange                   1028487922
+  36      Public key infrastructure                     1026967053
+  37      Transaction processing                        1014386764
+  39      Universal 2nd Factor                          1023251889
+  40      UAF (FIDO), German edition                    160413204
+  48      MD5                                           1029440072
+
+Security Stack Exchange, "Diffie-Hellman Key Exchange" in plain English,
+https://security.stackexchange.com/questions/45963
+
+  34      The answer by tylerl, revision of 2019-07-07,
+          https://security.stackexchange.com/a/45971, and the question by
+          user15119, revision of 2021-03-05: CC BY-SA 4.0,
+          https://creativecommons.org/licenses/by-sa/4.0/
+          A comment on that answer by BlueRaja - Danny Pflughoeft,
+          2013-11-24: CC BY-SA 3.0.
+
+Other sources. The pages on the web are named in the archived state that was
+read. None of these sources states an open licence; Educative reserves all
+rights, and the slides of the lecture allow use outside TH Köln only with the
+author's permission.
+
+  7-9     The partner company, sales prospectus of Jamestown 31, 2019-08-27,
+          pp. 15 and 17, in German,
+          https://web.archive.org/web/20200926021554/https://www.jamestown.de/uploads/documents/Jamestown_31_Verkaufsprospekt_20190827.pdf
+  8       The sentence on Jamestown Europe: Jamestown, "Jamestown Europe",
+          https://web.archive.org/web/20200620170809/https://www.jamestownlp.com/jamestown-europe
+  38, 41  FIDO Alliance, "FIDO Alliance Specifications Overview",
+          https://web.archive.org/web/20210618211852/https://fidoalliance.org/specifications/
+  38, 41  Daon, "FIDO (Quick Start)",
+          https://web.archive.org/web/20210508080743/https://www.daon.com/customers/fido-quick-start
+  41      Secret Double Octopus, "Client to Authenticator Protocol
+          (CTAP/CTAP2)",
+          https://web.archive.org/web/20191113003733/https://doubleoctopus.com/security-wiki/protocol/client-to-authenticator-protocol/
+  47      Educative, "What is the RSA algorithm?",
+          https://web.archive.org/web/20210603084951/https://www.educative.io/edpresso/what-is-the-rsa-algorithm
+  10, 17, 21, 22, 25-30, 32-36
+          C. Vogt, lecture "Operating Systems and Distributed Systems",
+          TH Köln, 2019, chapter 9 [13].
+
+CC BY 4.0, as this file states it, does not extend to these passages. Any
+rights in the sources remain with their holders. The passages from Wikipedia
+and Security Stack Exchange are given here under the licence named with their
+source.

@@ -122,7 +122,7 @@ _As published in the catalogue record (https://doi.org/10.57683/EPUB-3598), supp
 | Published | 2026-09-14, open access on ePublications, a publication server of TH Köln |
 | DOI | <https://doi.org/10.57683/EPUB-3598> |
 | URN | [urn:nbn:de:hbz:832-epub4-35985](https://nbn-resolving.org/urn:nbn:de:hbz:832-epub4-35985) |
-| Licence | CC BY 4.0; material of third parties and the passages of [`NOTICE`](NOTICE), section 6, excepted |
+| Licence | CC BY 4.0; material of third parties and the passages of [`NOTICE`](NOTICE), sections 6 and 7, excepted |
 | Language | English |
 | Pages | 72 |
 | Classification | DDC 004 (Data processing & computer science); ACM CCS 1998: E.3 (Data Encryption), subentry "Public key cryptosystems", and K.6.5 (Security and Protection), subentry "Authentication" |
@@ -161,7 +161,7 @@ The conclusion opens: "In conclusion, we can say that offering modern authentica
 | [`src/Program.cs`](src/Program.cs) | Entry point, and declarations of the forms and controls the printed files use; written in 2026 | not in the thesis | MIT |
 | `RavenOneSimuLink.csproj`, `Directory.Build.props`, `global.json` | Build files, written in 2026 | not in the thesis | MIT |
 | [`verification/`](verification/) | Claim check, appendix check, reading copy check, metadata and link checks | not in the thesis | MIT; the transcription from Figure 32 and the folder's README CC BY 4.0 |
-| [`publication/`](publication/) | The deposited thesis, its reading copy and their checksums | the whole thesis | CC BY 4.0, material of third parties and the passages of [`NOTICE`](NOTICE), section 6, excepted |
+| [`publication/`](publication/) | The deposited thesis, its reading copy and their checksums | the whole thesis | CC BY 4.0, material of third parties and the passages of [`NOTICE`](NOTICE), sections 6 and 7, excepted |
 | [`docs/figures/`](docs/figures/) | Figures 32 to 36 of the thesis | pp. 42-47 | CC BY 4.0 |
 | [`slides/colloquium-handout-2021-07-05.de.pdf`](slides/colloquium-handout-2021-07-05.de.pdf) | Colloquium handout, 2021-07-05, in German; not part of the deposited thesis | not in the thesis | CC BY 4.0, two marks and one table excepted |
 | [`docs/social/`](docs/social/) | Social card and the script that renders it | not in the thesis | CC BY 4.0; the script MIT |
@@ -456,10 +456,10 @@ GitHub's "Cite this repository" reads [`CITATION.cff`](CITATION.cff) and renders
 | --- | --- |
 | `src/cMD5.cs`, `src/cRSA.cs`, `src/Raven One.cs` | MIT, except the passages of the first two files that [`NOTICE`](NOTICE), section 6, names as closely matching published examples; at the tag `epub-3598` GPL-3.0-or-later, as the thesis prints them |
 | `src/Program.cs`, the build files, the scripts and the claim check in `verification/`, `.github/`, `.githooks/`, `docs/social/render.sh` | MIT |
-| `publication/*.pdf`, `docs/figures/`, `slides/` | CC BY 4.0, the licence of the thesis; the material of third parties, the marks of TH Köln and of the partner company and the passages of [`NOTICE`](NOTICE), section 6, are excepted |
+| `publication/*.pdf`, `docs/figures/`, `slides/` | CC BY 4.0, the licence of the thesis; the material of third parties, the marks of TH Köln and of the partner company and the passages of [`NOTICE`](NOTICE), sections 6 and 7, are excepted |
 | This README and the other documentation, `CITATION.cff`, `codemeta.json`, `verification/figure-32-ciphertext.txt`, `docs/social/social-card.*` | CC BY 4.0 |
 
-The three appendix files were printed in 2021 under the GNU General Public License, version 3 or later, and stand under it at the tag `epub-3598`. Their author relicensed his own code in them under the MIT License in the commit after that tag; copies received under the GPL keep that grant. The GPL notice printed in the thesis grants no rights in the examples that [`NOTICE`](NOTICE) names in section 6. Sections 2 and 6 of `NOTICE` do not claim to be a complete list of third-party material in the thesis. [`LICENSE`](LICENSE) holds the MIT License and [`LICENSES/`](LICENSES/) the texts of the licences in use; [`REUSE.toml`](REUSE.toml) and the SPDX tags in the files give the licence of every file, subject to the exceptions of `NOTICE`, sections 2 and 6.
+The three appendix files were printed in 2021 under the GNU General Public License, version 3 or later, and stand under it at the tag `epub-3598`. Their author relicensed his own code in them under the MIT License in the commit after that tag; copies received under the GPL keep that grant. The GPL notice printed in the thesis grants no rights in the examples that [`NOTICE`](NOTICE) names in section 6. Sections 2, 6 and 7 of `NOTICE` do not claim to be a complete list of third-party material in the thesis. [`LICENSE`](LICENSE) holds the MIT License and [`LICENSES/`](LICENSES/) the texts of the licences of the files; [`REUSE.toml`](REUSE.toml) and the SPDX tags in the files give the licence of every file, subject to the exceptions of `NOTICE`, sections 2, 6 and 7.
 
 ## Contact
 
