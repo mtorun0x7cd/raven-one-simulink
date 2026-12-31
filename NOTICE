@@ -228,6 +228,7 @@ https://creativecommons.org/licenses/by-sa/3.0/
   Page    Article                                       Revision
   12      Password                                      1029286186
   14      One-time pad [18]                             1028842458
+  14      Information-theoretic security [20]           1002168834
   15-16   Biometrics                                    1026351189
   17      Cryptography [17]                             1025681908
   18      Cryptographic hash function                   1029142053
@@ -254,11 +255,13 @@ https://security.stackexchange.com/questions/45963
           2013-11-24: CC BY-SA 3.0.
 
 Other sources. The pages on the web are named in the archived state that was
-read. None of these sources states an open licence; Educative reserves all
-rights, and the slides of the lecture allow use outside TH Köln only with the
-author's permission.
+read, the specification of the FIDO Alliance at its own address. None of these
+sources states an open licence; Educative and the FIDO Alliance, for its
+specification, reserve all rights, and the slides of the lecture allow use
+only with the source named and, outside TH Köln, only with the author's
+permission.
 
-  7-9     The partner company, sales prospectus of Jamestown 31, 2019-08-27,
+  7-9     The partner company, sales prospectus of Jamestown 31, 2019-07-19,
           pp. 15 and 17, in German,
           https://web.archive.org/web/20200926021554/https://www.jamestown.de/uploads/documents/Jamestown_31_Verkaufsprospekt_20190827.pdf
   8       The sentence on Jamestown Europe: Jamestown, "Jamestown Europe",
@@ -267,12 +270,15 @@ author's permission.
           https://web.archive.org/web/20210618211852/https://fidoalliance.org/specifications/
   38, 41  Daon, "FIDO (Quick Start)",
           https://web.archive.org/web/20210508080743/https://www.daon.com/customers/fido-quick-start
+  40      FIDO Alliance, "FIDO UAF Architectural Overview", version 1.1,
+          2017-02-02, section 3.3,
+          https://fidoalliance.org/specs/fido-uaf-v1.1-id-20170202/fido-uaf-overview-v1.1-id-20170202.html
   41      Secret Double Octopus, "Client to Authenticator Protocol
           (CTAP/CTAP2)",
           https://web.archive.org/web/20191113003733/https://doubleoctopus.com/security-wiki/protocol/client-to-authenticator-protocol/
   47      Educative, "What is the RSA algorithm?",
           https://web.archive.org/web/20210603084951/https://www.educative.io/edpresso/what-is-the-rsa-algorithm
-  10, 17, 21, 22, 25-30, 32-36
+  10, 11, 17, 21, 22, 25-30, 32, 33, 35, 36
           C. Vogt, lecture "Operating Systems and Distributed Systems",
           TH Köln, 2019, chapter 9 [13].
 
